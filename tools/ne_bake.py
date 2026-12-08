@@ -6,7 +6,9 @@ Rebuilds the "עובדים חדשים" data from the native Datwise exports:
   NE6 = started since 01/10/2024 (the tab's full range)
   MISS_NEW = eids in NE6 without a passed "הדרכת בטיחות לעובד חדש"
 and the ST fields new_this_month / new_3m / new_6m / missing_new_count.
-missing       = no passed (עבר/ה) "הדרכת בטיחות לעובד חדש"
+missing       = Datwise lists "הדרכת בטיחות לעובד חדש" as a requirement for the employee and none of those rows is passed (עבר/ה).
+                A148/A156: an employee with no such requirement row is NOT missing - Datwise exports only required
+                qualifications, so a new-employee training already done (e.g. counted toward the annual one) has no row.
 missing_tofes = the employee has a "טופס 1" requirement in Datwise and none of them is passed
 Contractors (סקטור קבלנים / חברת שירות-קבלן) are left out, like everywhere else in the dashboard."""
 import sys, re, json, datetime, openpyxl
@@ -26,10 +28,12 @@ eidn = lambda x: str(x or '').strip().lstrip('0')
 NEW_T = 'הדרכת בטיחות לעובד חדש'
 is_tofes = lambda t: t.startswith('טופס 1') or 'טופס 1' in t and 'עובד חדש' in t
 C, cg = rows(comp)
-newemp = {}; tofes_req = {}; tofes_ok = {}
+newemp = {}; newreq = {}; tofes_req = {}; tofes_ok = {}
 for r in C:
     k = eidn(cg(r, 'מספר עובד/ת')); t = cg(r, 'נושא'); ok = cg(r, 'סטטוס משתתף') == 'עבר/ה'
-    if t == NEW_T and ok: newemp[k] = True
+    if t == NEW_T:
+        newreq[k] = True
+        if ok: newemp[k] = True
     if is_tofes(t):
         tofes_req[k] = True
         if ok: tofes_ok[k] = True
@@ -49,7 +53,7 @@ for r in H:
     k = eidn(hg(r, 'מספר עובד/ת'))
     L.append({'name': (hg(r, 'שם פרטי') + ' ' + hg(r, 'שם משפחה')).strip(), 'eid': k,
               'division': hg(r, 'חטיבה'), 'dept': hg(r, 'מחלקה'), 'manager': hg(r, 'מנהל/ת'),
-              'start_date': sd.strftime('%d/%m/%Y'), 'missing': not newemp.get(k, False),
+              'start_date': sd.strftime('%d/%m/%Y'), 'missing': bool(newreq.get(k) and not newemp.get(k)),
               'missing_tofes': bool(tofes_req.get(k) and not tofes_ok.get(k)),
               'present': hg(r, 'נוכחות') == 'נוכח', 'role': hg(r, 'תפקיד ראשי'), '_sd': sd})
 L.sort(key=lambda e: (-e['_sd'].timestamp(), e['name']))
