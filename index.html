@@ -4622,8 +4622,13 @@ function renderNeContent(){
   if(neView!=='foreign'){ var _fl=list.filter(neIsForeign); byDivNoF=Object.assign({},byDiv); byDiv[NE_FDIV]=_fl; divs=[NE_FDIV].concat(divs); } // A145: עובדים זרים כשורה כמו חטיבה
   var isTofes = neView==='tofes';
   var isAll = neView==='all'||neView==='foreign';
+  /* A187: תאריכי ביצוע להדרכת עובד חדש / טופס 1 – לרשימות בסגנון פערי כשירויות */
+  var neDoneMap = {};
+  try{ Object.keys(CD_DONE_LIST).forEach(function(c){ Object.keys(CD_DONE_LIST[c]).forEach(function(sj){
+    var hit = isTofes ? /טופס 1/.test(sj) : (sj==='הדרכת בטיחות לעובד חדש');
+    if(hit) CD_DONE_LIST[c][sj].forEach(function(d){ if(!neDoneMap[d.eid]) neDoneMap[d.eid]=d; }); }); }); }catch(x){}
   var html = divs.map(function(div){
-    var emps = byDiv[div];
+    var emps = byDiv[div], allDivEmps = byDiv[div]||[];
     // v261: in "טופס 1" / "הדרכת עובד חדש" views show only the relevant (missing) employees
     if(!isAll){
       emps = emps.filter(function(e){ return isTofes ? e.missing_tofes : e.missing; });
@@ -4681,7 +4686,7 @@ function renderNeContent(){
       '<button title="ייצוא העובדים בחטיבה לקובץ אקסל" onclick="event.stopPropagation(); neExportXls(\''+divJson+'\')" class="iconbtn cb cb-xl">📊 אקסל</button>'+
       '<button title="שליחת מייל עם קובץ האקסל של החטיבה מצורף" onclick="event.stopPropagation(); neMailXls(\''+divJson+'\')" class="iconbtn cb cb-xm">📎 אקסל במייל</button>'+
       '<span class="chev">▾</span></div></div>'+
-      '<div class="card-body">'+((!isAll)?'<div class="et-sec et-r">'+(isTofes?'✗ חסר טופס 1':'✗ חסרה הדרכת עובד חדש')+' ('+emps.length+')</div><div class="et-grid">'+pills+'</div>':'<div class="pills">'+pills+'</div>')+'</div></div>';
+      '<div class="card-body">'+((!isAll)?neKcols(emps, allDivEmps, isTofes, neDoneMap):'<div class="pills">'+pills+'</div>')+'</div></div>';
   }).join('') || '<div class="empty-state">'+(isAll?'אין עובדים חדשים בטווח זה':isTofes?'אין עובדים שחסר להם טופס 1 ✓':'אין עובדים שחסרה להם הדרכת עובד חדש ✓')+'</div>';
   var consolidatedBtn = '<div style="margin-bottom:14px;display:flex;gap:8px">'+
     ((neView==='training'||neView==='tofes')?'<button class="iconbtn cb" style="'+(window.neFlat?'background:#0F8B8C;color:#fff;border-color:#0F8B8C':'')+'" onclick="neFlat=!neFlat;renderNeContent()">'+(window.neFlat?'🗂️ חזרה לתצוגה לפי חטיבות':'📋 רשימה אחת של כל החסרים')+'</button>':'')+ // A158/A159: first from the right, also in טופס 1
@@ -10708,6 +10713,25 @@ function neExportList(div){
     if(neView==='training') return !!e.missing;
     return true;
   }).sort(function(a,b){ return (a.division||'').localeCompare(b.division||'','he')||(a.name||'').localeCompare(b.name||'','he'); });
+}
+function neKcols(miss, all, isTofes, doneMap){ // A187: רשימות שורות כמו בפערי כשירויות – חסרים מול ביצעו
+  var done = all.filter(function(e){ return !(isTofes ? e.missing_tofes : e.missing); }).sort(function(a,b){ return String(a.name).localeCompare(String(b.name),'he'); });
+  var dpt = function(e){ return e.dept ? ' · '+esc(String(e.dept).replace(/^מחלקת\s*/,'')) : ''; };
+  var N=40;
+  var mr = miss.map(function(e,i){
+    return (i===N?'<div class="et et-mo kmore" onclick="event.stopPropagation();this.parentNode.classList.add(\'et-all\');this.remove()">ועוד '+(miss.length-N)+' ▾</div>':'')+
+      '<div class="et kr'+(i>=N?' et-x':'')+'"><span class="kdot'+(e.present?' on':'')+'" title="'+(e.present?'נוכח/ת היום':'לא נוכח/ת היום')+'"></span><b class="kn">'+esc(e.name)+'</b><span class="km">'+esc(e.manager||'')+dpt(e)+'</span>'+
+      (e.start_date?'<span class="kd">התחיל/ה '+esc(e.start_date)+'</span>':'')+(e.present?'':'<span class="kb kb-n">לא נוכח</span>')+'</div>';
+  }).join('');
+  var dr = done.map(function(e,i){ var d=doneMap[e.eid]||{};
+    return (i===N?'<div class="et et-mo kmore" onclick="event.stopPropagation();this.parentNode.classList.add(\'et-all\');this.remove()">ועוד '+(done.length-N)+' ▾</div>':'')+
+      '<div class="et kr'+(i>=N?' et-x':'')+'"><b class="kn">'+esc(e.name)+'</b><span class="km">'+esc(e.manager||'')+dpt(e)+'</span>'+
+      (d.date?'<span class="kd">'+esc(d.date)+'</span>':'')+(d.expiry?'<span class="kb kb-g">בתוקף עד '+esc(d.expiry)+'</span>':'<span class="kb kb-c">חד פעמי</span>')+'</div>';
+  }).join('');
+  return '<div class="kcg"><div class="kcols">'+
+    '<div class="kcol"><div class="kch"><span style="color:#c62828">❌ '+(isTofes?'חסר טופס 1':'חסרה הדרכת עובד חדש')+' ('+miss.length+')</span><span class="ksm">● נוכח/ת היום · ○ לא נוכח/ת – נוכחים קודם</span></div>'+
+      (miss.length?'<div class="et-grid kgrid">'+mr+'</div>':'<div class="kok">✓ אין חסרים</div>')+'</div>'+
+  '</div></div>'; // רק מי שלא ביצע (לבקשת המשתמש)
 }
 function neViewName(){ return ({training:'הדרכת עובד חדש',tofes:'טופס 1',all:'מבט על',foreign:'עובדים זרים'}[neView]||'')+(neFor&&neView!=='foreign'?' — עובדים זרים':''); }
 function neBuildXls(div){
