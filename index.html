@@ -940,7 +940,19 @@ html.y2027-theme.pal-graphite #ovStage,html.y2027-theme.pal-graphite #ovStage di
 html.y2027-theme.pal-graphite #ovStage .ovCard span:not(:first-of-type){color:#b4c0c3 !important}
 html.y2027-theme.pal-graphite #ovStage .ovCard:hover{background:rgba(255,255,255,.08)}
 html.y2027-theme.pal-graphite #ovStage .ovCard.hl{background:rgba(255,255,255,.12);box-shadow:0 0 0 2px #6fb8c3,0 0 0 6px rgba(111,184,195,.22),0 8px 18px rgba(0,0,0,.3)}
-html.y2027-theme.pal-graphite #catContent .card.kcg2 .name{background:linear-gradient(135deg,#3e5c63,#5fa9b4) !important}
+/* A203: בגרפיט, מסך פערי כשירויות נשאר בצבעי 2027 המקוריים (לבקשת שלמה) */
+html.y2027-theme.pal-graphite #tab-categories{--card:#f8f3ed;--text:#2c2724;--muted:#7d726a;--border:#dccdbd;--accent:#ac8159;
+  --y27-copper:#ac8159;--y27-copper-l:#c6996e;--y27-sand:#f1e7dd;--y27-cyan:#00b6e0;--y27-ice:#f2f9fc;--y27-espresso:#2c2724;--y27-steel:#9ca9bc}
+html.y2027-theme.pal-graphite #tab-categories .kpi-strip{background:linear-gradient(160deg,#faf5ef,#efe3d6)}
+html.y2027-theme.pal-graphite #tab-categories [style*="border:2px solid #333"]{background:#f7f1ea !important}
+html.y2027-theme.pal-graphite #tab-categories .kpi-view-toggle button.on{background:var(--y27-copper);border-color:var(--y27-copper)}
+html.y2027-theme.pal-graphite #tab-categories .kpi-ring-bg{stroke:rgba(0,182,224,.15)}
+html.y2027-theme.pal-graphite #tab-categories table thead tr{background:var(--y27-ice) !important}
+html.y2027-theme.pal-graphite #tab-categories .stat-card{background:linear-gradient(160deg,#faf5ef,#eadccc);border-top-color:var(--y27-copper)}
+html.y2027-theme.pal-graphite:has(#tab-categories.active) .hero-band{--card:#f8f3ed;--text:#2c2724;--border:#dccdbd;--accent:#ac8159;--y27-copper:#ac8159;--y27-cyan:#00b6e0;--y27-espresso:#2c2724;background:rgba(247,241,234,.97)}
+html.y2027-theme.pal-graphite:has(#tab-categories.active) .hero-band .kpi-strip{background:linear-gradient(160deg,#faf5ef,#efe3d6)}
+html.y2027-theme.pal-graphite:has(#tab-categories.active) .hero-band .kpi-view-toggle button.on{background:#ac8159;border-color:#ac8159}
+html.y2027-theme.pal-graphite:has(#tab-categories.active) .hero-band .kpi-ring-bg{stroke:rgba(0,182,224,.15)}
 html.y2027-theme.pal-graphite #ovBack,html.y2027-theme.pal-graphite #gpStage .gpBack{color:#3d7d87;border-color:#5fa9b4}
 html.y2027-theme.pal-graphite #gpStage .gpYear{background:#5fa9b4}
 html.y2027-theme.pal-graphite #gpStage .gpAr{color:#5fa9b4}
@@ -1801,7 +1813,7 @@ transition:transform .45s cubic-bezier(.35,1.4,.5,1),background .3s}#catContent 
         <table style="width:100%;border-collapse:collapse;font-size:13px">
           <thead><tr style="background:#f0f0f0;text-align:right"><th style="padding:8px 12px;border-bottom:2px solid #ddd">גרסה</th><th style="padding:8px 12px;border-bottom:2px solid #ddd">תאריך</th><th style="padding:8px 12px;border-bottom:2px solid #ddd">שינויים</th></tr></thead>
           <tbody>
-            <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A203</td><td style="padding:8px 12px">16/12/2026</td><td style="padding:8px 12px">ערכת נושא חדשה 🌫️ גרפיט (הגדרות › ערכת נושא): רקע פחם כהה עם הילה אפורה-תכלת בפינה, תפריט וכותרת כהים והדגשות בתכלת; העוגות, תגיות שמות ההדרכות וכפתורי החזרה נצבעים בתכלת-אפור במקום נחושת</td></tr>
+            <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A203</td><td style="padding:8px 12px">16/12/2026</td><td style="padding:8px 12px">ערכת נושא חדשה 🌫️ גרפיט (הגדרות › ערכת נושא): רקע פחם כהה עם הילה אפורה-תכלת בפינה, תפריט וכותרת כהים והדגשות בתכלת; העוגות וכפתורי החזרה נצבעים בתכלת-אפור במקום נחושת. מסך פערי כשירויות נשאר בצבעי 2027 המקוריים</td></tr>
             <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A202</td><td style="padding:8px 12px">16/12/2026</td><td style="padding:8px 12px">עדכון נתונים מ-Datwise (16/12/2026 13:16): מצבה, כשירויות ואירועי בטיחות + בלוסום (16/12/2026 13:12): דוח מבצעים והכשרה בסיסי</td></tr>
             <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A201</td><td style="padding:8px 12px">16/12/2026</td><td style="padding:8px 12px">הוסרו מהתפריט הלשוניות 🎓 פערי כשירות מקצועית ו-📦 מארז כשירויות ארגוני</td></tr>
             <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A200</td><td style="padding:8px 12px">16/12/2026</td><td style="padding:8px 12px">פערי כשירויות › הדרכות: גרף עמודות קטן לפי חטיבות מעל רשימת החסרים (אדום) ורשימת ביצעו (ירוק). בכל עמודה: מספר העובדים ואחוז מתוך עובדי החטיבה הנדרשים להדרכה</td></tr>
@@ -2536,6 +2548,7 @@ var G_SEL=G_KEYS.map(function(k){return '[fill="'+k+'" i],[stroke="'+k+'" i],[st
 function gRecolor(root){
   if(!document.documentElement.classList.contains('pal-graphite')||!root||!root.querySelectorAll) return;
   var list=[].slice.call(root.querySelectorAll(G_SEL)); if(root.matches&&root.matches(G_SEL)) list.push(root);
+  list=list.filter(function(el){ return !(el.closest&&el.closest('#tab-categories')); });
   list.forEach(function(el){
     ['fill','stroke','stop-color'].forEach(function(at){var v=el.getAttribute(at); if(v&&G_MAP[v.toLowerCase()]) el.setAttribute(at,G_MAP[v.toLowerCase()]);});
     var st=el.getAttribute('style'); if(st&&G_RE.test(st)){ G_RE.lastIndex=0; el.setAttribute('style',st.replace(G_RE,function(m){return G_MAP[m.toLowerCase()];})); }
