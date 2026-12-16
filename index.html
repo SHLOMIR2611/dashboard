@@ -940,6 +940,11 @@ html.y2027-theme.pal-graphite #ovStage,html.y2027-theme.pal-graphite #ovStage di
 html.y2027-theme.pal-graphite #ovStage .ovCard span:not(:first-of-type){color:#b4c0c3 !important}
 html.y2027-theme.pal-graphite #ovStage .ovCard:hover{background:rgba(255,255,255,.08)}
 html.y2027-theme.pal-graphite #ovStage .ovCard.hl{background:rgba(255,255,255,.12);box-shadow:0 0 0 2px #6fb8c3,0 0 0 6px rgba(111,184,195,.22),0 8px 18px rgba(0,0,0,.3)}
+html.y2027-theme.pal-graphite #catContent .card.kcg2 .name{background:linear-gradient(135deg,#3e5c63,#5fa9b4) !important}
+html.y2027-theme.pal-graphite #ovBack,html.y2027-theme.pal-graphite #gpStage .gpBack{color:#3d7d87;border-color:#5fa9b4}
+html.y2027-theme.pal-graphite #gpStage .gpYear{background:#5fa9b4}
+html.y2027-theme.pal-graphite #gpStage .gpAr{color:#5fa9b4}
+html.y2027-theme.pal-graphite #gpStage .gpBtn:hover{border-color:#5fa9b4}
 
 /* A172: כרטיסי פערי כשירויות — עיצוב חדש */
 #catContent{position:relative;z-index:0}
@@ -1796,7 +1801,7 @@ transition:transform .45s cubic-bezier(.35,1.4,.5,1),background .3s}#catContent 
         <table style="width:100%;border-collapse:collapse;font-size:13px">
           <thead><tr style="background:#f0f0f0;text-align:right"><th style="padding:8px 12px;border-bottom:2px solid #ddd">גרסה</th><th style="padding:8px 12px;border-bottom:2px solid #ddd">תאריך</th><th style="padding:8px 12px;border-bottom:2px solid #ddd">שינויים</th></tr></thead>
           <tbody>
-            <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A203</td><td style="padding:8px 12px">16/12/2026</td><td style="padding:8px 12px">ערכת נושא חדשה 🌫️ גרפיט (הגדרות › ערכת נושא): רקע פחם כהה עם הילה אפורה-תכלת בפינה, תפריט וכותרת כהים והדגשות בתכלת</td></tr>
+            <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A203</td><td style="padding:8px 12px">16/12/2026</td><td style="padding:8px 12px">ערכת נושא חדשה 🌫️ גרפיט (הגדרות › ערכת נושא): רקע פחם כהה עם הילה אפורה-תכלת בפינה, תפריט וכותרת כהים והדגשות בתכלת; העוגות, תגיות שמות ההדרכות וכפתורי החזרה נצבעים בתכלת-אפור במקום נחושת</td></tr>
             <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A202</td><td style="padding:8px 12px">16/12/2026</td><td style="padding:8px 12px">עדכון נתונים מ-Datwise (16/12/2026 13:16): מצבה, כשירויות ואירועי בטיחות + בלוסום (16/12/2026 13:12): דוח מבצעים והכשרה בסיסי</td></tr>
             <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A201</td><td style="padding:8px 12px">16/12/2026</td><td style="padding:8px 12px">הוסרו מהתפריט הלשוניות 🎓 פערי כשירות מקצועית ו-📦 מארז כשירויות ארגוני</td></tr>
             <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A200</td><td style="padding:8px 12px">16/12/2026</td><td style="padding:8px 12px">פערי כשירויות › הדרכות: גרף עמודות קטן לפי חטיבות מעל רשימת החסרים (אדום) ורשימת ביצעו (ירוק). בכל עמודה: מספר העובדים ואחוז מתוך עובדי החטיבה הנדרשים להדרכה</td></tr>
@@ -2523,6 +2528,25 @@ function initSettingsUI(){
   cards.slice(4).forEach(function(c){ c.classList.add('st-fold'); c.firstElementChild.onclick=function(){ c.classList.toggle('open'); }; });
   [].forEach.call(document.querySelectorAll('#themeButtons button'),function(b){ if(b.style.background.indexOf('accent')>=0) b.classList.add('on'); });
 }
+
+// A203: גרפיט – המרת צבעי הנחושת הקבועים בקוד (עוגות, תגיות, גרפים) לגווני תכלת-אפור
+var G_MAP={'#ac8159':'#5fa9b4','#7a5a3d':'#3d7d87','#d9b48f':'#a9cfd5','#a8835f':'#7aa3a9','#c6996e':'#7fc0c9','#8c6a4a':'#4f8f99','#3b302a':'#3a3d40','#201a16':'#232527','#8a5a34':'#3e5c63','#b98150':'#5fa9b4','#a86b3c':'#4f8f99'};
+var G_KEYS=Object.keys(G_MAP), G_RE=new RegExp(G_KEYS.join('|'),'gi');
+var G_SEL=G_KEYS.map(function(k){return '[fill="'+k+'" i],[stroke="'+k+'" i],[stop-color="'+k+'" i],[style*="'+k+'" i]';}).join(',');
+function gRecolor(root){
+  if(!document.documentElement.classList.contains('pal-graphite')||!root||!root.querySelectorAll) return;
+  var list=[].slice.call(root.querySelectorAll(G_SEL)); if(root.matches&&root.matches(G_SEL)) list.push(root);
+  list.forEach(function(el){
+    ['fill','stroke','stop-color'].forEach(function(at){var v=el.getAttribute(at); if(v&&G_MAP[v.toLowerCase()]) el.setAttribute(at,G_MAP[v.toLowerCase()]);});
+    var st=el.getAttribute('style'); if(st&&G_RE.test(st)){ G_RE.lastIndex=0; el.setAttribute('style',st.replace(G_RE,function(m){return G_MAP[m.toLowerCase()];})); }
+    G_RE.lastIndex=0;
+  });
+}
+var gObs=null;
+function gWatch(on){
+  if(on&&!gObs){ gObs=new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1) gRecolor(n); }); }); }); gObs.observe(document.body,{childList:true,subtree:true}); gRecolor(document.body); }
+  if(!on&&gObs){ gObs.disconnect(); gObs=null; setTimeout(function(){ location.reload(); },60); } // חזרה מגרפיט: טעינה מחדש כדי לשחזר את צבעי הנחושת
+}
 function setTheme(theme){
   var html = document.documentElement;
   var btnClassic = document.getElementById('themeBtnClassic');
@@ -2551,6 +2575,7 @@ function setTheme(theme){
   if(theme==='pcb'){ html.classList.add('pcb-theme'); }
   if(theme==='y2027'){ html.classList.add('y2027-theme'); }
   if(theme==='graphite'){ html.classList.add('y2027-theme'); html.classList.add('pal-graphite'); } // A203: גרפיט
+  if(document.body) gWatch(theme==='graphite');
   try{ localStorage.setItem('safetyDashboardTheme', theme); }catch(e){}
 }
 (function(){
