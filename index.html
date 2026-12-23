@@ -11320,7 +11320,7 @@ function secAllGaps(e){
   }
   return L;
 }
-function secGapTxt(m){ var n=[]; if(m.st&&m.st!=='חסר'&&!(m.x&&m.st==='פג תוקף')) n.push(m.st); if(m.x) n.push((qValid(m.x)<0||!m.st?'פג תוקף ':'תוקף ')+m.x); return m.t+(n.length?' ('+n.join(' · ')+')':''); }
+function secGapTxt(m){ var n=[]; if(m.st&&m.st!=='חסר'&&!(m.x&&m.st==='פג תוקף')) n.push(m.st); if(qD(m.x)) n.push((qValid(m.x)<0||!m.st?'פג תוקף ':'תוקף ')+m.x); return m.t+(n.length?' ('+n.join(' · ')+')':''); }
 function secXls(i){
   var g=secData()[i]; if(!g) return; var H=secHead(g), cats=[], body;
   var td=function(v,st){ return '<td style="vertical-align:top;'+(st||'')+'">'+v+'</td>'; };
