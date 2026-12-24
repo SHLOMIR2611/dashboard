@@ -1,0 +1,229 @@
+/* גרסת iPhone Duo פתוח. פעילה רק כש-html מסומן duo (ראו duo.js).
+   לרוחב: 951 נק' רוחב, 585-620 גובה. לאורך: 669 רוחב, 867-902 גובה. הקפל תמיד באמצע הצד הארוך. */
+html.duo{--dh:54px;--rail:76px;--nav:0px;--sub:46px;--gap:16px;--pad:10px;
+  --ink:var(--y27-espresso,var(--text));--line:var(--border,#e3d8cc);-webkit-text-size-adjust:100%}
+html.duo.duo-p{--rail:0px;--nav:calc(62px + env(safe-area-inset-bottom,0px))}
+html.duo main{overflow-x:clip}
+html.duo button,html.duo a,html.duo input,html.duo select{touch-action:manipulation}
+html.duo #sidebarNav,html.duo #sidebarPro,html.duo #qGroup{display:none!important}
+html.duo main,html.duo body.pro-on main{margin:0 var(--rail) 0 0!important;padding:0 var(--pad) calc(var(--nav) + 16px)!important}
+html.duo .tab-content-area{margin-top:10px!important;padding:0!important}
+
+/* כותרת: שורה אחת */
+html.duo header.top{height:var(--dh);padding:0 14px!important;box-sizing:border-box;display:flex;align-items:center}
+html.duo header.top img{height:36px!important;align-self:center!important}
+html.duo header.top>div{gap:14px}
+html.duo header.top>div>div:first-child{flex-direction:row!important;align-items:center!important;gap:12px;padding:0!important}
+html.duo header.top>div>div:first-child>div{margin:0!important}
+html.duo header.top .titles{padding:0!important;min-width:0;display:grid;grid-template-columns:auto auto 1fr;direction:rtl;column-gap:10px;align-items:center;justify-items:start}
+html.duo header.top .titles>div:first-child,html.duo #proBtn{display:none!important}
+html.duo header.top .titles h1{grid-column:1/4;font-size:16.5px!important;line-height:1.25;white-space:nowrap}
+html.duo header.top .titles h1::before{display:none!important}
+html.duo header.top .titles .sub{font-size:11.5px!important;margin:0!important;white-space:nowrap;letter-spacing:0}
+html.duo #amsIndicator{display:none!important}
+html.duo .hq-field{width:200px;height:38px}
+html.duo #qSideInput.hq-inp{font-size:16px;height:34px}
+html.duo .hq-lab{padding:4px 8px}
+html.duo .hq-sug{width:340px;right:auto;left:0;max-height:60vh}
+html.duo.duo-p .hq-field{width:118px}
+html.duo.duo-p .hq-lab{font-size:0;padding:4px 7px}
+html.duo.duo-p .hq-lab::before{content:"🔎";font-size:14px}
+html.duo.duo-p header.top img{height:26px!important}
+html.duo.duo-p header.top .titles .sub{font-size:11px!important}
+html.duo.duo-p header.top .titles{column-gap:8px}
+html.duo.duo-p header.top{padding:0 10px!important}
+html.duo.duo-p header.top>div,html.duo.duo-p header.top>div>div:first-child{gap:8px}
+html.duo.duo-p header.top .titles h1{font-size:15px!important}
+
+/* תפריט מגע: פס צד לרוחב, פס תחתון לאורך */
+.ovCard>.dp,.ovCard>.db{display:none}
+html.duo .ovCard .dm{display:none}
+html.duo .ovCard>.dp,html.duo .ovCard>.db{display:block}
+#duoNav,#duoSub,#duoSheet,#duoShade,#duoList,#duoTiles{display:none}
+html.duo #duoNav{display:flex;position:fixed;z-index:200;box-sizing:border-box;color:#f1e7dd}
+html.duo.duo-l #duoNav{top:var(--dh);right:0;bottom:0;width:var(--rail);flex-direction:column;padding:4px 0 calc(4px + env(safe-area-inset-bottom,0px))}
+html.duo.duo-p #duoNav{left:0;right:0;bottom:0;height:var(--nav);padding:0 4px env(safe-area-inset-bottom,0px)}
+#duoNav button{flex:1 1 0;min-width:0;min-height:44px;border:0;background:none;color:inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;border-radius:12px;margin:1px 5px;cursor:pointer;position:relative}
+#duoNav i{font-style:normal;font-size:21px;line-height:1.1}
+#duoNav span{font-size:12px;font-weight:700;line-height:1.1;white-space:nowrap}
+#duoNav button.on{background:var(--y27-copper,#ac8159);color:#fff}
+#duoNav button.more{color:#ffe08a}
+#duoNav em{position:absolute;top:3px;right:12px;min-width:17px;height:17px;border-radius:9px;background:#d84a3a;color:#fff;font:800 11px/17px Assistant,Arial,sans-serif;text-align:center}
+
+/* שורת תתי-תפריט */
+html.duo #duoSub.has{display:flex;align-items:center;gap:8px;position:sticky;top:var(--dh);z-index:90;height:var(--sub);margin:0 calc(-1*var(--pad));padding:0 var(--pad);background:var(--bg,#f1f4f7)}
+#duoSub .ch{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;height:100%;align-items:center}
+#duoSub .ch::-webkit-scrollbar{display:none}
+#duoSub button{flex:none;height:36px;border-radius:18px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font:700 13.5px Assistant,Heebo,Arial,sans-serif;padding:0 13px;white-space:nowrap;cursor:pointer;position:relative}
+#duoSub button::after{content:"";position:absolute;inset:-4px 0}
+#duoSub button.on{background:var(--y27-espresso,#2c2724);border-color:transparent;color:#fff}
+#duoSub button small{font-size:12px;font-weight:600;opacity:.72;margin-right:4px}
+#duoSub .ac{display:flex;gap:6px;flex:none}
+#duoSub .ac button{border-color:var(--y27-copper,#ac8159);color:#7a5a3d}
+
+/* גיליון "עוד" */
+html.duo.duo-more #duoShade{display:block;position:fixed;inset:0;background:rgba(30,24,20,.42);z-index:310}
+html.duo.duo-more #duoSheet{display:block;position:fixed;z-index:320;background:var(--card,#fff);color:var(--ink);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:14px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+html.duo.duo-l #duoSheet{right:calc(var(--rail) + 10px);bottom:10px;width:360px;max-height:calc(100svh - 24px)}
+html.duo.duo-p #duoSheet{left:10px;right:10px;bottom:calc(var(--nav) + 10px);max-height:65svh}
+#duoSheet>button,#duoSheet>a{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:700 15.5px Assistant,Heebo,Arial,sans-serif;text-align:right;text-decoration:none;padding:0 6px;box-sizing:border-box;cursor:pointer}
+#duoSheet>button i,#duoSheet>a i{font-style:normal;font-size:21px;width:28px;text-align:center}
+#duoSheet>button b{margin-right:auto;font-size:13px;color:var(--muted)}
+#duoSheet .slot{padding:12px 6px;border-bottom:1px solid var(--line);font-size:14px}
+#duoSheet .slot *{color:inherit!important}
+#duoSheet .slot .d.on{background:#2e9b6a}
+#duoSheet .slot .bday-wk{display:none}
+#duoSheet .slot:last-child{border:0}
+#duoSheet .slot:empty{display:none}
+#duoSheet .slot h4{margin:0 0 6px;font-size:14px}
+
+/* פס מדדים נמוך */
+html.duo .hero-band{padding:0!important;margin:8px 0 0!important;background:none!important;border:0!important;box-shadow:none!important}
+html.duo .kpi-strip{padding:6px 16px!important;margin:0!important;gap:14px;border-radius:16px!important;flex-wrap:nowrap!important;box-shadow:0 2px 8px rgba(74,55,40,.12)!important;justify-content:flex-start!important}
+html.duo .kpi-strip{overflow-x:auto;scrollbar-width:none}
+html.duo .kpi-m{white-space:nowrap}
+html.duo .kpi-view-toggle{flex:none;gap:4px}
+html.duo .kpi-strip:has(.kpi-view-toggle){gap:8px;padding:6px 10px!important}
+html.duo .kpi-strip:has(.kpi-view-toggle) .kpi-m{padding:0 8px!important;gap:6px}
+html.duo .kpi-strip:has(.kpi-view-toggle) .kpi-v{font-size:20px!important}
+html.duo .kpi-strip:has(.kpi-view-toggle) .kpi-t{font-size:12.5px!important}
+html.duo .kpi-ring{width:48px;height:48px}
+html.duo .kpi-ring circle{stroke-width:11}
+html.duo .kpi-ring-txt b{font-size:14px}
+html.duo .kpi-ring-txt small,html.duo .kpi-sub,html.duo .kpi-link{display:none!important}
+html.duo .kpi-ms{flex:1 1 auto!important;flex-wrap:nowrap!important}
+html.duo .kpi-m{flex:1 1 auto!important;display:flex;align-items:center;gap:8px;padding:0 14px!important;text-align:right!important;min-width:0}
+html.duo .kpi-v{font-size:23px!important}
+html.duo .kpi-t{font-size:13px!important;margin:0!important;line-height:1.15}
+html.duo .kpi-view-toggle{flex-direction:row;padding-right:10px;margin:0}
+html.duo .kpi-view-toggle button{padding:9px 8px;font-size:12.5px}
+html.duo.duo-p .kpi-strip{padding:8px 10px!important;gap:8px}
+html.duo.duo-p .kpi-m{padding:0 8px!important;gap:6px}
+html.duo .stats-grid:not(.kpi-strip){grid-template-columns:repeat(4,1fr)!important;gap:8px;margin:0}
+html.duo .stat-card{padding:6px 12px!important;display:flex;align-items:baseline;gap:8px;border-radius:14px!important;box-shadow:0 2px 8px rgba(74,55,40,.12)!important}
+html.duo .stat-card .num{font-size:23px!important}
+html.duo .stat-card .lbl{margin:0;font-size:13px}
+
+/* מבט על: עוגה מימין לקפל, רשימה משמאל */
+html.duo.duo-l{--pr:calc(50vw - var(--rail) - var(--pad) - var(--gap)/2)}
+html.duo #ovInfoWrap{width:100%!important;overflow:hidden!important}
+html.duo.duo-l #ovInfoWrap{height:calc(100svh - var(--dh) - 26px)!important}
+html.duo.duo-p #ovInfoWrap{height:calc(100svh - var(--dh) - var(--nav) - 22px)!important}
+html.duo #tab-dwmodules{padding:0!important}
+html.duo #ovStage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
+html.duo #ovStage>svg{position:absolute!important;margin:0!important;max-width:none!important;clip-path:inset(0 calc(.58*var(--pw)))}
+html.duo #ovLines{display:none}
+html.duo.duo-l #ovStage>svg{--pw:var(--pr);width:calc(2.56*var(--pw))!important;height:calc(1.32*var(--pw))!important;left:auto!important;right:calc(-.78*var(--pw))!important;top:calc((100% - 78px)/2 + 14px - .66*var(--pw))!important}
+html.duo.duo-p #ovStage>svg{--pw:min(368px,42svh);width:calc(2.56*var(--pw))!important;height:calc(1.32*var(--pw))!important;right:auto!important;left:calc(50% - 1.28*var(--pw))!important;top:calc(24svh - 34px - .66*var(--pw))!important}
+html.duo #ovHead{top:2px!important;right:0!important;left:auto!important;gap:8px!important;align-items:flex-start!important}
+html.duo.duo-l #ovHead{width:var(--pr)}
+html.duo #ovHead>span:first-child{font-size:14px!important;padding:2px 11px!important}
+html.duo #ovHeadTxt{font-size:14px!important;line-height:1.4}
+html.duo #ovHeadTxt b{font-size:16px!important}
+html.duo #ovStage>div:last-of-type:not(#ovCards):not(#ovLegend):not(#ovHead){display:none!important}
+html.duo #ovCards,html.duo #ovLegend{position:absolute!important;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;height:auto!important;bottom:0!important;left:0!important}
+html.duo.duo-l #ovCards,html.duo.duo-l #ovLegend{top:0!important;right:calc(var(--pr) + var(--gap))!important;width:auto!important}
+html.duo.duo-p #ovCards,html.duo.duo-p #ovLegend{top:calc(48svh - 40px)!important;right:0!important;width:auto!important}
+html.duo.duo-l #ovLegend{top:48px!important}
+html.duo.duo-p #ovLegend{top:calc(48svh + 6px)!important}
+html.duo #ovCards{display:flex;flex-direction:column;gap:8px}
+html.duo #ovStage .ovCard{position:relative!important;left:auto!important;top:auto!important;width:100%!important;flex:1 1 0;min-height:66px;max-height:104px;display:grid!important;grid-template-columns:44px 1fr auto 64px;grid-template-rows:auto auto;column-gap:10px;align-content:center;align-items:center;text-align:right;background:var(--card,#fff)!important;border:1px solid var(--line)!important;border-radius:16px;padding:8px 14px 14px;transform:none!important;box-sizing:border-box;overflow:hidden;opacity:1!important}
+html.duo #ovStage .ovCard svg{grid-row:1/3;width:32px;height:32px}
+html.duo #ovStage .ovCard>span{grid-column:2;font-size:14px!important;text-align:right;white-space:nowrap}
+html.duo #ovStage .ovCard>span:nth-of-type(1){font-size:16.5px!important;grid-column:2/4;align-self:end;overflow:hidden;text-overflow:ellipsis}
+html.duo #ovStage .ovCard>span:nth-of-type(2){grid-row:2;align-self:start}
+html.duo #ovStage .ovCard>span:nth-of-type(3){grid-row:2;grid-column:3;align-self:start}
+html.duo #ovStage .ovCard>.dp{grid-column:4;grid-row:1/3;font-size:23px!important;font-weight:800;text-align:left;color:var(--c)}
+html.duo #ovStage .ovCard>.db{position:absolute;right:0;left:0;bottom:0;height:5px;background:rgba(120,95,70,.14)}
+html.duo #ovStage .ovCard>.db::before{content:"";position:absolute;right:0;top:0;bottom:0;width:var(--v);background:var(--c)}
+html.duo.duo-p #ovCards{gap:6px}
+html.duo.duo-p #ovStage .ovCard{min-height:60px;padding:4px 14px 9px}
+html.duo #ovStage #ovLegend .ovLegRow{opacity:1!important;filter:none!important;min-height:48px;font-size:15px;box-sizing:border-box}
+html.duo #ovStage #ovBack{top:0!important;left:0!important;height:40px;font-size:15px!important;padding:0 18px!important}
+html.duo.duo-p #ovStage #ovBack{top:calc(48svh - 42px)!important}
+html.duo #duoTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:absolute;z-index:3}
+html.duo.duo-l #duoTiles{right:0;bottom:0;width:var(--pr)}
+html.duo.duo-p #duoTiles{right:0;left:0;top:calc(48svh - 116px)}
+#duoTiles div{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.2}
+#duoTiles b{display:block;font-size:22px;font-weight:800;color:var(--ink);line-height:1.15}
+
+/* פערי כשירויות: רשימה מימין לקפל, פירוט משמאל */
+html.duo #tab-categories>div:first-child,html.duo #tab-newemployees>div:first-child,html.duo #tab-bt>div:first-child,html.duo #tab-schedule>div:first-child{display:none}
+html.duo.duo-split #catContent>*{display:none!important}
+html.duo.duo-split #catContent>#duoList{display:flex!important}
+html.duo.duo-split #catContent>.card.duo-sel{display:block!important}
+html.duo.duo-split #catContent{display:grid;gap:var(--gap)}
+html.duo.duo-l.duo-split #catContent{grid-template-columns:calc(50vw - var(--rail) - var(--pad) - var(--gap)/2) minmax(0,1fr);height:calc(100svh - var(--gt,170px) - 10px)}
+html.duo.duo-p.duo-split #catContent{grid-template-columns:minmax(0,1fr);grid-template-rows:calc(50svh - var(--gt,170px) + 10px) minmax(0,1fr);height:calc(100svh - var(--gt,170px) - var(--nav) - 10px)}
+html.duo.duo-split main{padding-bottom:0!important}
+#duoList{flex-direction:column;min-height:0;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#duoList input{flex:none;margin:8px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg,#f4f1ed);font:600 16px Assistant,Heebo,Arial,sans-serif;padding:0 14px;color:inherit;box-sizing:border-box;width:calc(100% - 16px)}
+#duoList .rows{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
+#duoList .rows button{display:grid;grid-template-columns:1fr auto;gap:5px 12px;width:100%;min-height:62px;align-content:center;text-align:right;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;padding:8px 14px;cursor:pointer}
+#duoList .rows b{align-self:start;font-size:15px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#duoList .rows .pc{font-size:17px;font-weight:800;color:var(--c);text-align:left}
+#duoList .rows .br{height:6px;border-radius:3px;background:rgba(120,95,70,.16);align-self:center;overflow:hidden}
+#duoList .rows .br i{display:block;height:100%;width:var(--v);background:var(--c);border-radius:3px}
+#duoList .rows .ms{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+#duoList .rows button.on{background:var(--y27-sand,#f1e7dd);box-shadow:inset -4px 0 0 var(--y27-copper,#ac8159)}
+#duoList .none{padding:24px;text-align:center;color:var(--muted)}
+html.duo.duo-p #duoList .rows{display:grid;grid-template-columns:1fr 1fr;align-content:start;grid-auto-rows:minmax(76px,max-content)}
+html.duo.duo-split #catContent>.card.kcg2.duo-sel{margin:0!important;padding:14px!important;overflow:hidden auto!important;overscroll-behavior:contain;min-height:0;transform:none!important;border-radius:16px;box-shadow:none!important;box-sizing:border-box}
+html.duo #catContent .card.duo-sel .card-head{display:block!important;cursor:default;padding:0!important}
+html.duo #catContent .card.duo-sel .name{position:static!important;transform:none!important;display:block!important;max-width:none!important;margin:0 0 8px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;font-size:18px!important;line-height:1.3;white-space:normal!important}
+html.duo #catContent .card.duo-sel .name::before,html.duo #catContent .card.duo-sel .name::after{display:none!important}
+html.duo #catContent .card.duo-sel .name>span{color:#6d5c4e!important;-webkit-text-fill-color:#6d5c4e!important;font-size:12.5px!important}
+html.duo #catContent .card.duo-sel .name>span[title]{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.duo #catContent .card.duo-sel .name .rad-link{position:static!important;transform:none!important;display:inline-block!important}
+html.duo #catContent .card.duo-sel .kcg-meta,html.duo #catContent .card.duo-sel .kb2{width:100%!important;max-width:none!important;margin-right:0!important}
+html.duo.duo-l #catContent .card.duo-sel .kb2,html.duo.duo-l #catContent .card.duo-sel .kb2-ticks{display:none!important}
+html.duo #catContent .card.duo-sel .kq{width:auto;flex-wrap:nowrap;gap:8px;padding:8px 10px;justify-content:space-between}
+html.duo #catContent .card.duo-sel .kq-n{min-width:0}
+html.duo #catContent .card.duo-sel .kq-n b{font-size:22px!important}
+html.duo #catContent .card.duo-sel .kq-op{font-size:17px}
+html.duo #catContent .card.duo-sel .kq-sep{margin:0}
+html.duo #catContent .card.duo-sel .right{flex-direction:row!important;align-items:center!important;padding:0!important;margin:10px 0 0!important;width:100%!important;min-width:0;gap:8px!important}
+html.duo #catContent .card.duo-sel .right .et-q{flex:1 1 0;min-width:0;width:auto!important;font-size:16px}
+html.duo #catContent .card.duo-sel .right .rowb{flex:none;gap:6px;width:auto!important}
+html.duo #catContent .card.duo-sel .right .cb{flex:none;padding:0 12px;white-space:nowrap}
+html.duo #catContent .card.duo-sel .right .chev{display:none!important}
+html.duo #catContent .card.duo-sel .card-body{display:block!important;border:0;padding:0}
+html.duo.duo-l .duo-sel .kcols{flex-direction:column;flex-wrap:nowrap;gap:12px;align-items:stretch}
+html.duo.duo-p .duo-sel .kcols{flex-wrap:nowrap}
+html.duo .duo-sel .kcol{flex:1 1 auto!important}
+html.duo.duo-p .duo-sel .kcol{flex:1 1 0!important}
+html.duo .duo-sel .kgrid{max-height:none!important}
+html.duo .duo-sel .kr{min-height:40px;box-sizing:border-box}
+html.duo.duo-p .duo-sel .ksm{display:none}
+html.duo.duo-p .duo-sel .kr{flex-wrap:wrap;gap:2px 8px;padding:6px 2px}
+html.duo.duo-p .duo-sel .km{display:none}
+
+/* מבט על עוגה: אותה חלוקה לשני צדי הקפל */
+html.duo #gpWrap{width:100%!important;height:calc(100svh - var(--gt,170px) - var(--nav) - 10px)!important}
+html.duo #gpStage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
+html.duo #gpFitG{transform:none!important}
+html.duo #gpAncs,html.duo .gpFoot{display:none!important}
+html.duo #gpStage>svg{height:auto!important;aspect-ratio:500/420!important;max-width:none}
+html.duo.duo-l #gpStage>svg{width:var(--pr)!important;left:auto!important;right:0!important;top:44px!important}
+html.duo.duo-p #gpStage>svg{width:min(320px,37svh)!important;left:0!important;right:0!important;margin:0 auto!important;top:30px!important}
+html.duo #gpStage .gpHead{top:0!important;right:0!important;left:auto!important;font-size:15px!important;line-height:1.35}
+html.duo.duo-l #gpStage .gpHead{width:var(--pr)}
+html.duo #gpStage .gpHead *{font-size:15px!important}
+html.duo #gpStage .gpLeg{position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:auto!important;max-height:none!important;height:auto!important;box-sizing:border-box;overflow-y:auto}
+html.duo.duo-l #gpStage .gpLeg{right:calc(var(--pr) + var(--gap))!important}
+html.duo.duo-p #gpStage .gpLeg{right:0!important;top:min(300px,34svh)!important}
+html.duo #gpStage .gpRow{min-height:48px;opacity:1!important;filter:none!important;box-sizing:border-box}
+html.duo #gpStage .gpBack{top:auto!important;left:auto!important;right:0!important;bottom:0!important;height:42px}
+html.duo.duo-p #gpStage .gpBack{bottom:auto!important;top:36px!important}
+
+/* שאר המסכים: מרווחים צפופים, שורות כפתורים נגללות, טבלאות בלי גלישה של הדף */
+html.duo .tabpanel{min-width:0}
+html.duo .tabpanel .card{transform:none!important}
+html.duo #mgrSubtabs,html.duo #eventsSubtabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+html.duo #mgrSubtabs>*,html.duo #eventsSubtabs>*{flex:none}
+html.duo input[type=search],html.duo input[type=text],html.duo select{font-size:16px}
+html.duo .duo-x{overflow-x:auto;max-width:100%}
+html.duo .ev-chart{overflow-x:auto}
+html.duo .ev-bar-col{flex:1 0 34px}
+html.duo.duo-p .card:not(.duo-sel)>.card-head{flex-wrap:wrap}
+html.duo.duo-p .card:not(.duo-sel)>.card-head>.right{flex-wrap:wrap;max-width:100%}
