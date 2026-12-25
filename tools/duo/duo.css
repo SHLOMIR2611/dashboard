@@ -1,6 +1,6 @@
 /* גרסת iPhone Duo פתוח. פעילה רק כש-html מסומן duo (ראו duo.js).
    לרוחב: 951 נק' רוחב, 585-620 גובה. לאורך: 669 רוחב, 867-902 גובה. הקפל תמיד באמצע הצד הארוך. */
-html.duo{--dh:54px;--rail:76px;--nav:0px;--sub:46px;--gap:16px;--pad:10px;
+html.duo{--dh:calc(54px + env(safe-area-inset-top,0px));--rail:76px;--nav:0px;--sub:46px;--gap:16px;--pad:10px;
   --ink:var(--y27-espresso,var(--text));--line:var(--border,#e3d8cc);-webkit-text-size-adjust:100%}
 html.duo.duo-p{--rail:0px;--nav:calc(62px + env(safe-area-inset-bottom,0px))}
 html.duo main{overflow-x:clip}
@@ -10,7 +10,7 @@ html.duo main,html.duo body.pro-on main{margin:0 var(--rail) 0 0!important;paddi
 html.duo .tab-content-area{margin-top:10px!important;padding:0!important}
 
 /* כותרת: שורה אחת */
-html.duo header.top{height:var(--dh);padding:0 14px!important;box-sizing:border-box;display:flex;align-items:center}
+html.duo header.top{height:var(--dh);padding:env(safe-area-inset-top,0px) 14px 0!important;box-sizing:border-box;display:flex;align-items:center}
 html.duo header.top img{height:36px!important;align-self:center!important}
 html.duo header.top>div{gap:14px}
 html.duo header.top>div>div:first-child{flex-direction:row!important;align-items:center!important;gap:12px;padding:0!important}
@@ -31,7 +31,7 @@ html.duo.duo-p .hq-lab::before{content:"🔎";font-size:14px}
 html.duo.duo-p header.top img{height:26px!important}
 html.duo.duo-p header.top .titles .sub{font-size:11px!important}
 html.duo.duo-p header.top .titles{column-gap:8px}
-html.duo.duo-p header.top{padding:0 10px!important}
+html.duo.duo-p header.top{padding:env(safe-area-inset-top,0px) 10px 0!important}
 html.duo.duo-p header.top>div,html.duo.duo-p header.top>div>div:first-child{gap:8px}
 html.duo.duo-p header.top .titles h1{font-size:15px!important}
 
