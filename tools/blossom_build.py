@@ -43,7 +43,7 @@ for x in rows[2:]:
     dw.setdefault(str(x[c('הכשרה')]).strip(),[]).append([e,1,fd(x[c('תאריך השלמה')]),fd(x[c('תאריך יעד')])] if st==1 else [e,st])
 for t,r in dw.items(): T.append({'t':t,'c':'dw' if isfront(t) else 'bq','r':r})
 s=s[:i]+json.dumps({'E':E,'T':T},ensure_ascii=False,separators=(',',':'))+s[end:]
-s,n=re.subn(r'const TRN_FULL_SOURCE = "[^\n]*";','const TRN_FULL_SOURCE = "הורדה ישירה מבלוסום ('+STAMP+'): 18 דוחות \\"דוח - מבצעים\\" + \\"הכשרות שנתיות- לקלוד\\" (דוח הכשרה בסיסי)";',s,count=1); assert n==1
+s,n=re.subn(r'const TRN_FULL_SOURCE = "[^\n]*";','const TRN_FULL_SOURCE = "הורדה ישירה מבלוסום ('+STAMP+'): '+str(sum(t['c'] in ('all','prod','hr') for t in T))+' דוחות \\"דוח - מבצעים\\" + \\"הכשרות שנתיות- לקלוד\\" (דוח הכשרה בסיסי)";',s,count=1); assert n==1
 open(P,'w',encoding='utf-8').write(s)
 from collections import Counter
 print('T',len(T),Counter(t['c'] for t in T),'E',len(E),'done w/ date',sum(1 for t in T for x in t['r'] if x[1]==1 and x[2]))
