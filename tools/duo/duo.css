@@ -227,3 +227,16 @@ html.duo .ev-chart{overflow-x:auto}
 html.duo .ev-bar-col{flex:1 0 34px}
 html.duo.duo-p .card:not(.duo-sel)>.card-head{flex-wrap:wrap}
 html.duo.duo-p .card:not(.duo-sel)>.card-head>.right{flex-wrap:wrap;max-width:100%}
+
+@media print{#duoNav,#duoSub,#duoSheet,#duoShade{display:none!important}html.duo main{margin:0!important;padding:0!important}}
+/* גרפיט: כרטיסי מבט על כהים, כי הטקסט של הערכה בהיר */
+html.duo.pal-graphite #ovStage .ovCard{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important}
+html.duo.pal-graphite #ovStage .ovCard>.dp{color:color-mix(in srgb,var(--c) 45%,#fff)!important}
+html.duo.pal-graphite #ovStage .ovCard>.db{background:rgba(255,255,255,.16)}
+html.duo.pal-graphite #ovStage .ovCard svg{filter:brightness(1.6)}
+html.duo #duoList input{background:#fff;color:#2c2724}
+html.duo.pal-graphite #duoSub button.on{background:var(--y27-copper)}
+html.duo.pal-graphite #ovStage .ovLegRow{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important}
+html.duo.pal-graphite #ovStage .ovLegRow *{color:#e6ecee!important}
+html.duo.pal-graphite #ovHeadTxt b,html.duo.pal-graphite #gpStage .gpHead>span:last-child{color:#f2f4f4!important}
+html.duo.pal-graphite #gpStage .gpLh{color:#d5dcde!important}

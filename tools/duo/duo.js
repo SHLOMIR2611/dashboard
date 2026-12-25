@@ -42,7 +42,7 @@
     sheet.innerHTML=(pl?'<a href="'+E(pl.href)+'" target="_blank" rel="noopener noreferrer"><i>↗</i>פורטל בטיחות אישי</a>':'')+
       '<button type="button" data-a="ams"><i>🏭</i>חטיבת הרכבות AMS<b>'+(ams&&ams.checked?'מוצגת':'מוסתרת')+'</b></button>'+
       '<button type="button" data-a="settings"><i>⚙️</i>הגדרות</button>'+
-      (n&&bd?'<div class="slot"><h4>🎂 חוגגים היום יום הולדת</h4>'+bd.innerHTML+'</div>':'')+
+      (n&&bd&&$(".bday-card",bd)?'<div class="slot"><h4>🎂 חוגגים היום יום הולדת</h4>'+bd.innerHTML+'</div>':'')+
       (wx&&wx.textContent.trim()?'<div class="slot">'+wx.innerHTML+'</div>':'');
     R.classList.add('duo-more');
   }
