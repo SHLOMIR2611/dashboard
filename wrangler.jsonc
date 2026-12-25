@@ -1,0 +1,8 @@
+{
+	// פרסום הדאשבורד ב-Cloudflare. מה מתפרסם נקבע בקובץ .assetsignore
+	"name": "dashboard",
+	"compatibility_date": "2026-12-24",
+	"assets": {
+		"directory": "."
+	}
+}
