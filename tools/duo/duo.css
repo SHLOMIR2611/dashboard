@@ -11,8 +11,9 @@ html.duo .tab-content-area{margin-top:10px!important;padding:0!important}
 
 /* כותרת: שורה אחת */
 html.duo header.top{height:var(--dh);padding:env(safe-area-inset-top,0px) 14px 0!important;box-sizing:border-box;display:flex;align-items:center}
-html.duo header.top img{height:36px!important;align-self:center!important}
+html.duo header.top .hdr-icon{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + (100% - env(safe-area-inset-top,0px))/2);transform:translateY(-50%);width:36px;height:36px}
 html.duo header.top>div{gap:14px}
+html.duo header.top{padding-right:64px!important}
 html.duo header.top>div>div:first-child{flex-direction:row!important;align-items:center!important;gap:12px;padding:0!important}
 html.duo header.top>div>div:first-child>div{margin:0!important}
 html.duo header.top .titles{padding:0!important;min-width:0;display:grid;grid-template-columns:auto auto 1fr;direction:rtl;column-gap:10px;align-items:center;justify-items:start}
@@ -28,10 +29,10 @@ html.duo .hq-sug{width:340px;right:auto;left:0;max-height:60vh}
 html.duo.duo-p .hq-field{width:118px}
 html.duo.duo-p .hq-lab{font-size:0;padding:4px 7px}
 html.duo.duo-p .hq-lab::before{content:"🔎";font-size:14px}
-html.duo.duo-p header.top img{height:26px!important}
+html.duo.duo-p header.top .hdr-icon{width:30px;height:30px;right:10px}
 html.duo.duo-p header.top .titles .sub{font-size:11px!important}
 html.duo.duo-p header.top .titles{column-gap:8px}
-html.duo.duo-p header.top{padding:env(safe-area-inset-top,0px) 10px 0!important}
+html.duo.duo-p header.top{padding:env(safe-area-inset-top,0px) 50px 0 10px!important}
 html.duo.duo-p header.top>div,html.duo.duo-p header.top>div>div:first-child{gap:8px}
 html.duo.duo-p header.top .titles h1{font-size:15px!important}
 
