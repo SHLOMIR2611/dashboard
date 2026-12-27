@@ -1615,7 +1615,7 @@ header.top .hdr-icon{width:72px;height:72px;align-self:flex-start}
 .ppf-items td.nm{position:relative;padding-left:9mm}
 .ppf-th{position:absolute;left:1mm;top:50%;transform:translateY(-50%);height:min(5mm,calc(var(--rh,6.1mm) - 1mm));width:7mm;object-fit:contain;border-radius:1px;background:#fff}
 .ppf-items .ppf-stk{display:block;font-size:.88em;line-height:1.15;font-weight:700;color:#1F3864}
-.ppf-items .ppf-sup{display:block;font-size:.8em;line-height:1.1;font-weight:700;color:#1F3864}
+.ppf-items .ppf-sup{display:block;line-height:1.1;font-weight:800;color:#006100}
 .ppf-items td.need{padding-left:1px;padding-right:1px}
 .ppf-sheet td.c{text-align:center}
 .ppf-items td.sku{direction:ltr;text-align:center;font-size:10px;white-space:nowrap}
@@ -1847,7 +1847,7 @@ header.top .hdr-icon{width:72px;height:72px;align-self:flex-start}
         <table style="width:100%;border-collapse:collapse;font-size:13px">
           <thead><tr style="background:#f0f0f0;text-align:right"><th style="padding:8px 12px;border-bottom:2px solid #ddd">גרסה</th><th style="padding:8px 12px;border-bottom:2px solid #ddd">תאריך</th><th style="padding:8px 12px;border-bottom:2px solid #ddd">שינויים</th></tr></thead>
           <tbody>
-            <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A219</td><td style="padding:8px 12px">27/12/2026</td><td style="padding:8px 12px">טופס 2 – ניפוק ציוד מגן אישי: מתחת ל"כפפת ניטריל בסיסית" ול"אטמי אוזניים חד פעמיים" נוספה ההערה "האספקה ישירות ממלאי המחלקה", ובעמודת "נדרש לעמדה" נוסף להם "אספקה מהיצור" כשהפריט נדרש, גם בעותקים המתורגמים.</td></tr>
+            <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A219</td><td style="padding:8px 12px">27/12/2026</td><td style="padding:8px 12px">טופס 2 – ניפוק ציוד מגן אישי: מתחת ל"כפפת ניטריל בסיסית" ול"אטמי אוזניים חד פעמיים" נוספה ההערה "האספקה ישירות ממלאי המחלקה", ובעמודת "נדרש לעמדה" כתוב להם "אספקה מהיצור" במקום "נדרש", גם בעותקים המתורגמים.</td></tr>
             <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A218</td><td style="padding:8px 12px">27/12/2026</td><td style="padding:8px 12px">עדכון נתונים מ-Datwise (27/12/2026 10:08): מצבה, כשירויות, אירועי בטיחות ופערי ציוד מגן + בלוסום (27/12/2026 10:06): דוח מבצעים והכשרה בסיסי</td></tr>
             <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A217</td><td style="padding:8px 12px">26/12/2026</td><td style="padding:8px 12px">עדכון נתונים מ-Datwise (26/12/2026 20:04): מצבה, כשירויות, אירועי בטיחות ופערי ציוד מגן. נתוני בלוסום נשארו מ-24/12/2026.</td></tr>
             <tr style="border-bottom:1px solid #eee"><td style="padding:8px 12px;font-weight:700">A216</td><td style="padding:8px 12px">26/12/2026</td><td style="padding:8px 12px">אייקון הבטיחות החדש מחליף את לוגו החברה בבר העליון, וממורכז בין קצה הדף לטקסט הכותרת. בטלפון הוא נשאר בצד שמאל. בטפסים המודפסים של ציוד המגן נשאר לוגו החברה.</td></tr>
@@ -11064,12 +11064,12 @@ const PPEI_DATA = {"items":[{"n":"נעל עבודה O2 (ללא כיפת מגן)"
   var DEPT_STOCK={'כפפת ניטריל בסיסית':1,'אטמי אוזניים חד פעמיים Earplugs':1};
   var DEPT_STOCK_TX={he:'האספקה ישירות ממלאי המחלקה',en:'Supplied directly from department stock',ar:'يتم التزويد مباشرة من مخزون القسم',ru:'Выдаётся непосредственно из запасов отдела',hi:'आपूर्ति सीधे विभाग के स्टॉक से',th:'เบิกจ่ายโดยตรงจากสต็อกของแผนก'};
   function stockNote(it,lg){ return DEPT_STOCK[it.n]?'<span class="ppf-stk">'+h(DEPT_STOCK_TX[lg])+'</span>':''; }
-  /* בעמודת "נדרש לעמדה", רק כשהפריט נדרש */
+  /* בעמודת "נדרש לעמדה", במקום המילה "נדרש" ורק כשהפריט נדרש */
   var PROD_SUP_TX={he:'אספקה מהיצור',en:'Supplied by production',ar:'التزويد من الإنتاج',ru:'Выдаёт производство',hi:'उत्पादन विभाग से आपूर्ति',th:'เบิกจากฝ่ายผลิต'};
   function supNote(it,lg){ return DEPT_STOCK[it.n]?'<span class="ppf-sup">'+h(PROD_SUP_TX[lg])+'</span>':''; }
   function form(e,o){
     o=o||{}; var md=o.md!==undefined?o.md:e.md, s=o.st||e.st, R=req(s), n=Object.keys(R).length;
-    var rows=D.items.map(function(it,k){ var r=R[k]; return '<tr class="'+(r?'req':(s.length?'na':''))+'"><td class="c">'+(k+1)+'</td><td'+(it.i?' class="nm"':'')+'>'+(it.i?'<img class="ppf-th" src="'+it.i+'" alt="">':'')+h(it.n)+stockNote(it,'he')+'</td><td class="cat">'+h(it.c)+'</td><td class="sku">'+h(it.s)+'</td><td class="c need">'+(r?'נדרש'+supNote(it,'he'):'')+'</td><td class="box"></td><td class="box c"></td><td class="box c"></td><td></td></tr>'; }).join('');
+    var rows=D.items.map(function(it,k){ var r=R[k]; return '<tr class="'+(r?'req':(s.length?'na':''))+'"><td class="c">'+(k+1)+'</td><td'+(it.i?' class="nm"':'')+'>'+(it.i?'<img class="ppf-th" src="'+it.i+'" alt="">':'')+h(it.n)+stockNote(it,'he')+'</td><td class="cat">'+h(it.c)+'</td><td class="sku">'+h(it.s)+'</td><td class="c need">'+(r?(supNote(it,'he')||'נדרש'):'')+'</td><td class="box"></td><td class="box c"></td><td class="box c"></td><td></td></tr>'; }).join('');
     var flag='';
     return '<div class="ppf-sheet">'+
       '<div class="ppf-hd">'+logo()+'<div class="ppf-ttl">טופס 2 - ניפוק ציוד מגן אישי (צמ"א) לעובד חדש</div></div>'+
@@ -11122,7 +11122,7 @@ const PPEI_DATA = {"items":[{"n":"נעל עבודה O2 (ללא כיפת מגן)"
   function formT(e,o,lg){
     o=o||{}; var T=PPF_TR, t=function(k){return T.L[k][lg];}, md=o.md!==undefined?o.md:e.md, s=o.st||e.st, R=req(s), n=Object.keys(R).length;
     var tr=function(m,x){ return (m[x]&&m[x][lg])||x; };
-    var rows=D.items.map(function(it,k){ var r=R[k]; return '<tr class="'+(r?'req':(s.length?'na':''))+'"><td class="c">'+(k+1)+'</td><td'+(it.i?' class="nm"':'')+'>'+(it.i?'<img class="ppf-th" src="'+it.i+'" alt="">':'')+h(tr(T.items,it.n))+stockNote(it,lg)+'</td><td class="cat">'+h(tr(T.cats,it.c))+'</td><td class="sku">'+h(it.s)+'</td><td class="c need">'+(r?h(t('req'))+supNote(it,lg):'')+'</td></tr>'; }).join('');
+    var rows=D.items.map(function(it,k){ var r=R[k]; return '<tr class="'+(r?'req':(s.length?'na':''))+'"><td class="c">'+(k+1)+'</td><td'+(it.i?' class="nm"':'')+'>'+(it.i?'<img class="ppf-th" src="'+it.i+'" alt="">':'')+h(tr(T.items,it.n))+stockNote(it,lg)+'</td><td class="cat">'+h(tr(T.cats,it.c))+'</td><td class="sku">'+h(it.s)+'</td><td class="c need">'+(r?(supNote(it,lg)||h(t('req'))):'')+'</td></tr>'; }).join('');
     var dv=md?divOf(md):(e.div||e.ag);
     return '<div class="ppf-sheet ppf-tr'+(T.dir[lg]==='ltr'?' ltr':'')+'" dir="'+T.dir[lg]+'" lang="'+T.lang[lg]+'">'+
       '<div class="ppf-hd">'+logo()+'<div class="ppf-ttl">'+h(t('title'))+'</div></div>'+
