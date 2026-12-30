@@ -11,6 +11,9 @@ import openpyxl
 
 ANNUAL = 'הדרכת בטיחות כלל מפעלית שנתי'
 NEWEMP = 'הדרכת בטיחות לעובד חדש'
+# עמודות טבלת המחלקות (A241), לפי הסדר של KIND_COLS ב-index.html
+KIND = {'הדרכות': 0, 'לומדות': 1, 'בדיקות תעסוקתיות': 2, 'חתימות על מסמכים': 3, 'חתימות על סקרי סיכונים': 3, 'קרא וחתום': 3,
+        'מינויים': 4, 'הסמכות': 4, 'רישיונות': 4}
 KEEP_DAYS = 400
 
 
@@ -34,6 +37,18 @@ def back(d, n):
 def ok(r, ref):
     d, x = D(r['תאריך']), D(r['תאריך פקיעת תוקף'])
     return r['סטטוס משתתף'] not in ('לא קיימת', 'נכשל/ה') and bool(d) and (not x or x >= ref)
+
+
+def depts(Q, ref):
+    """[מחלקה, עובדים, פוקעות ב-90 יום, [[בתוקף, נדרש] לכל עמודה]], מהמצב הנמוך לגבוה. שמות זהים עם ובלי "מחלקת" מאוחדים."""
+    X = {}
+    for r in Q:
+        k = re.sub(r'^מחלקת\s*', '', r['מחלקה']); k = '' if k.startswith('ללא') else k
+        x = X.setdefault(k, [set(), 0, [[0, 0] for _ in range(5)]]); o = ok(r, ref); e = D(r['תאריך פקיעת תוקף'])
+        c = x[2][KIND.get(r['קטגוריה'], 0)]; c[0] += o; c[1] += 1
+        x[0].add(r['מספר עובד/ת'].lstrip('0')); x[1] += bool(o and e and (e - ref).days <= 90)
+    tot = lambda x: [sum(c[i] for c in x[2]) for i in (0, 1)]
+    return [[k, len(x[0]), x[1], x[2]] for k, x in sorted(X.items(), key=lambda t: (tot(t[1])[0] / tot(t[1])[1], -tot(t[1])[1], t[0]))]
 
 
 def active(q): return [r for r in q if r['סטטוס'] in ('פעיל/ה', 'פעיל')]
@@ -94,7 +109,7 @@ def build(hr, comp, ev, ref, folder):
         return {'req': len(Q), 'ok': len(Q) - len(gaps), 'l0': like(snaps[base]) if base else [0, 0], 'l1': like(now),
                 'acc': len(A), 'accP': len(B), 'sick': sick(A), 'sickP': sick(B),
                 'ne': [sum(ok(r, ref) for r in ne), len(ne)], 'exp': len(exp), 'ann': sum(r['נושא'] == ANNUAL for r in exp),
-                'gapTop': Counter(r['נושא'] for r in gaps).most_common(5),
+                **({} if v is None else {'dep': depts(Q, ref)}),
                 'gapDept': [[k, n, dept[k]] for k, n in Counter(r['מחלקה'] for r in gaps if r['מחלקה']).most_common(5)],
                 'mon': [mon(m) for m in m6], 'accm': [am[m] for m in m12]}
 
