@@ -18,7 +18,7 @@
 
   var NAV=[['dwmodules','🛰️','מבט על'],['categories','📝','פערים'],['schedule','📅','הדרכות'],['newemployees','🪪','חדשים'],['safetyviews','🔭','תצוגות'],['rating','🏆','דירוג'],['bt','🩺','רפואה'],['events','⚠️','אירועים']];
   var GROUP={categories:'catSideChildren',schedule:'schedSideChildren',newemployees:'neSideChildren',ppeissue:'neSideChildren',ppegaps:'neSideChildren',bt:'btSideChildren'};
-  var VIEWS=['roles','sectors','managers','divisions','attendance','orgchart','firstaid'];
+  var VIEWS=['vpsum','roles','sectors','managers','divisions','attendance','orgchart','firstaid'];
   function tab(){var p=$('.tabpanel.active');return p?p.id.slice(4):'';}
   function top_(t){return VIEWS.indexOf(t)>=0?'safetyviews':(/^ppe/.test(t)?'newemployees':t);}
   function on(){return R.classList.contains('duo');}
