@@ -109,3 +109,8 @@ try:
     if not n: s=s.replace('const KUPA_MAP = ',new+'\nconst KUPA_MAP = ',1)
     open(P,'w',encoding='utf-8').write(s); print('attr',len(A))
 except Exception as ex: print('attr skip',ex)
+# A222: נתוני המסך "תמצית סמנכ״לי חטיבות"
+try:
+    import subprocess,os
+    subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(P)),'tools','vp_bake.py'),P,HR,COMP,EV,DATE],check=True)
+except Exception as ex: print('vp skip',ex)
