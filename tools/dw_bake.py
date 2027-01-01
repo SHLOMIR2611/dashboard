@@ -114,3 +114,8 @@ try:
     import subprocess,os
     subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(P)),'tools','vp_bake.py'),P,HR,COMP,EV,DATE],check=True)
 except Exception as ex: print('vp skip',ex)
+# A250: גרף ההדרכות שבוצעו ב-UPCOMING
+try:
+    import subprocess,os
+    subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(P)),'tools','trend_bake.py'),P,COMP,DATE],check=True)
+except Exception as ex: print('trend skip',ex)
