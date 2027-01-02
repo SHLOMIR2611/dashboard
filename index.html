@@ -3286,12 +3286,12 @@ function lomdotStripHTML(){ // A165: לומדות — בוצעו מתוך הנד
     (M[k]||[]).forEach(function(e){var id=e.eid||e.name; emp[id]=1; if(e.present) pres[id]=1;});
     var p=(m+d)?d/(m+d):1, i=m===0?3:(p>=0.8?2:(p>=0.5?1:0)); b[i]++; bn[i].push(k.replace(/^לומד(ה|ת) (בטיחות )?/,'')+' ('+Math.round(p*100)+'%)'); });
   var now=new Date(); now.setHours(0,0,0,0); var n7=0, n30=0;
-  Object.keys(DL).forEach(function(k){ (DL[k]||[]).forEach(function(e){ var a=String(e.date||'').split('/'); if(a.length<3) return;
+  Object.keys(DL).forEach(function(k){ (DL[k]||[]).forEach(function(e){ var a=String(e.date||'').split('/'); if(a.length<3||!lomIsNew(e.date)) return;
     var dd=(now-new Date(+a[2],a[1]-1,+a[0]))/864e5; if(dd>=0&&dd<=7) n7++; if(dd>=0&&dd<=30) n30++; }); });
   var tot=miss+done, nS=subj.length||1, cols=['#d84a3a','#e08a1e','#8fc45a','#1f8a4c'], lbl=['מתחת ל-50%','חלקי (50–79%)','כמעט (80%+)','הושלמו'];
   var bar=b.map(function(n,i){ return n?'<div title="'+esc(lbl[i]+': '+n+' לומדות\n'+bn[i].join('\n'))+'" style="width:'+(n*100/nS).toFixed(1)+'%;background:'+cols[i]+'"></div>':''; }).join('');
   var leg=b.map(function(n,i){ return '<span style="white-space:nowrap"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+cols[i]+';margin-left:4px"></i>'+n+' '+lbl[i].replace(/ \(.*\)/,'')+'</span>'; }).join(' · ');
-  var perWeek=n7||(n30*7/30), eta='—', etaSub=done?'אין השלמות בחודש האחרון':'אין עדיין השלמות מ-'+LOM_FROM;
+  var perWeek=n7||(n30*7/30), eta='—', etaSub=now-new Date(2027,0,1)<30*864e5?'אין עדיין השלמות מ-'+LOM_FROM:'אין השלמות בחודש האחרון';
   if(!miss){ eta='✓'; etaSub='כל הלומדות הושלמו'; }
   else if(perWeek>0){ var w=Math.ceil(miss/perWeek), dEnd=new Date(now.getTime()+w*7*864e5); eta='<bdi dir="ltr">~'+w+'</bdi> שבועות'; etaSub='צפי לסגירה: '+String(dEnd.getMonth()+1).padStart(2,'0')+'/'+dEnd.getFullYear(); }
   return '<div class="kpi-m"><div class="kpi-v">'+done+' <span style="font-size:22px;color:var(--muted)">/ '+tot+'</span></div><div class="kpi-t">בוצעו מתוך הנדרש</div><div class="kpi-sub">נספר רק ביצוע מ-'+LOM_FROM+' והלאה (חוץ מטופס 1 וטופס 2)</div>'+
