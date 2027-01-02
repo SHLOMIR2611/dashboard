@@ -39,12 +39,20 @@ def ok(r, ref):
     return r['סטטוס משתתף'] not in ('לא קיימת', 'נכשל/ה') and bool(d) and (not x or x >= ref)
 
 
+LOM_KEEP = re.compile(r'טופס [12](?!\d)')  # חד-פעמיים, לא מתאפסים
+LOM_FROM = date(2027, 1, 1)  # A251: לומדה נחשבת הושלמה רק אם בוצעה מהתאריך הזה והלאה (כמו LOM_FROM ב-index.html)
+
+
+def done(r, ref):
+    return ok(r, ref) and (r['קטגוריה'] != 'לומדות' or bool(LOM_KEEP.search(r['נושא'])) or D(r['תאריך']) >= LOM_FROM)
+
+
 def depts(Q, ref):
     """[מחלקה, עובדים, פוקעות ב-90 יום, [[בתוקף, נדרש] לכל עמודה]], מהמצב הנמוך לגבוה. שמות זהים עם ובלי "מחלקת" מאוחדים."""
     X = {}
     for r in Q:
         k = re.sub(r'^מחלקת\s*', '', r['מחלקה']); k = '' if k.startswith('ללא') else k
-        x = X.setdefault(k, [set(), 0, [[0, 0] for _ in range(7)]]); o = ok(r, ref); e = D(r['תאריך פקיעת תוקף'])
+        x = X.setdefault(k, [set(), 0, [[0, 0] for _ in range(7)]]); o = done(r, ref); e = D(r['תאריך פקיעת תוקף'])
         c = x[2][KIND.get(r['קטגוריה'], 0)]; c[0] += o; c[1] += 1
         x[0].add(r['מספר עובד/ת'].lstrip('0')); x[1] += bool(o and e and (e - ref).days <= 90)
     tot = lambda x: [sum(c[i] for c in x[2]) for i in (0, 1)]
@@ -63,7 +71,7 @@ def active(q): return [r for r in q if r['סטטוס'] in ('פעיל/ה', 'פע�
 def snapshot(q, ref):
     subj, mon = defaultdict(lambda: defaultdict(lambda: [0, 0])), defaultdict(Counter)
     for r in q:
-        c = subj[r['חטיבה']][r['קטגוריה'] + '|' + r['נושא']]; c[0] += ok(r, ref); c[1] += 1
+        c = subj[r['חטיבה']][r['קטגוריה'] + '|' + r['נושא']]; c[0] += (done if ref >= LOM_FROM else ok)(r, ref); c[1] += 1
         d = D(r['תאריך'])
         if d and back(ref, 14) < d <= ref: mon[r['חטיבה']][d.strftime('%Y-%m')] += 1
     return {'subj': subj, 'mon': mon}
@@ -87,16 +95,18 @@ def build(hr, comp, ev, ref, folder):
     base = min(older, key=lambda d: abs((d - back(ref, 3)).days)) if older else None
     keys = lambda s: {k for d in s['subj'].values() for k in d}
     now = snaps[ref]; common = keys(now) & keys(snaps[base]) if base else set()
+    noLom = bool(base and base < LOM_FROM)  # תמונת הבסיס נספרה לפי הכלל הקודם, לכן לומדות לא נכנסות להשוואה
+    if noLom: common = {k for k in common if not k.startswith('לומדות|')}
     m6, m12 = [[back(ref.replace(day=1), i).strftime('%Y-%m') for i in range(n - 1, -1, -1)] for n in (6, 12)]
     nid = lambda s: s.lstrip('0')
     sick = lambda L: sum(int(float(r['ימי מחלה'])) for r in L if re.fullmatch(r'\d+(\.\d+)?', r['ימי מחלה']))
 
     def one(v):
         f = lambda r: v is None or r['חטיבה'] == v
-        Q = [r for r in q if f(r)]; gaps = [r for r in Q if not ok(r, ref)]
+        Q = [r for r in q if f(r)]; gaps = [r for r in Q if not done(r, ref)]
         hires = {nid(r['מספר עובד/ת']) for r in h if f(r) and frm <= (D(r['תאריך תחילת עבודה']) or date.min) <= ref}
         ne = [r for r in Q if r['נושא'] == NEWEMP and nid(r['מספר עובד/ת']) in hires]
-        exp = [r for r in Q if ok(r, ref) and D(r['תאריך פקיעת תוקף']) and (D(r['תאריך פקיעת תוקף']) - ref).days <= 90]
+        exp = [r for r in Q if done(r, ref) and D(r['תאריך פקיעת תוקף']) and (D(r['תאריך פקיעת תוקף']) - ref).days <= 90]
         acc = [r for r in ev if f(r) and 'תאונת עבודה' in r['תת קטגוריית אירוע']]
         win = lambda a, b: [r for r in acc if a <= D(r['תאריך האירוע']) < b]
         A, B = win(frm, ref + timedelta(days=1)), win(pfrm, frm)
@@ -121,7 +131,7 @@ def build(hr, comp, ev, ref, folder):
 
     cnt = Counter(r['חטיבה'] for r in q if r['חטיבה'] not in ('', 'ללא', 'הנהלה'))
     fmt = lambda d: d.strftime('%d/%m/%Y') if d else ''
-    return {'asof': fmt(ref), 'from': fmt(frm), 'pfrom': fmt(pfrm), 'pto': fmt(frm - timedelta(days=1)), 'base': fmt(base),
+    return {'asof': fmt(ref), 'from': fmt(frm), 'pfrom': fmt(pfrm), 'pto': fmt(frm - timedelta(days=1)), 'base': fmt(base), 'noLom': noLom,
             'm6': m6, 'm12': m12, 'all': one(None), 'div': [[d, one(d)] for d, _ in cnt.most_common()]}
 
 

@@ -2,7 +2,7 @@
 // שתי הרצות: הראשונה מוצאת באיזה עמוד מתחיל כל פרק, השנייה ממלאת את תוכן העניינים.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const D=__dirname,OUT=path.join(D,'..','guide.pdf'),TMP=path.join(D,'.tmp.html');
-const EDITION='A249 · 01/01/2027';
+const EDITION='A251 · 02/01/2027';
 (async()=>{
   const src=fs.readFileSync(path.join(D,'guide.html'),'utf8'),T=[...src.matchAll(/data-t="([^"]+)"/g)].map(m=>m[1]);
   const b=await chromium.launch(),p=await b.newPage();
