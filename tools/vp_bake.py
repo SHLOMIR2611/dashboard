@@ -39,11 +39,12 @@ def ok(r, ref):
     return r['סטטוס משתתף'] not in ('לא קיימת', 'נכשל/ה') and bool(d) and (not x or x >= ref)
 
 
+LOM_KEEP = re.compile(r'טופס [12](?!\d)')  # חד-פעמיים, לא מתאפסים
 LOM_FROM = date(2027, 1, 1)  # A251: לומדה נחשבת הושלמה רק אם בוצעה מהתאריך הזה והלאה (כמו LOM_FROM ב-index.html)
 
 
 def done(r, ref):
-    return ok(r, ref) and (r['קטגוריה'] != 'לומדות' or D(r['תאריך']) >= LOM_FROM)
+    return ok(r, ref) and (r['קטגוריה'] != 'לומדות' or bool(LOM_KEEP.search(r['נושא'])) or D(r['תאריך']) >= LOM_FROM)
 
 
 def depts(Q, ref):
